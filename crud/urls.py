@@ -22,4 +22,5 @@ urlpatterns = [
 
     #entry of urls
     path('', include('users.urls'))
+    
 ]
