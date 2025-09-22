@@ -1,15 +1,50 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect
+from .forms import CustomUserCreationForm
 from django.shortcuts import HttpResponse
+from django.contrib.auth import authenticate, login,logout
+from django.contrib.auth.forms import AuthenticationForm
+from django.contrib import messages
+from .models import CustomUser
+from django.contrib.auth.decorators import login_required
+
 
 # Create your views here.
 
 def home(request):
-    return HttpResponse(
-        '''<div>
-            <h1>Welcome To our User Management Home</h1>
-            <p>This site is for user management you can manage your user</p>
-            <a href="#">
-                <button>Get Start</button>
-            </a>
-        </div>'''
-    )
+    return render(request, "home.html")
+
+def login_view(request):   # renamed to avoid conflict
+    if request.method == "POST":
+        form = AuthenticationForm(request, data=request.POST)
+        if form.is_valid():
+            user = form.get_user()
+            login(request, user)
+            return redirect("dashboard")
+        else:
+            messages.error(request, "Invalid username or password.")
+
+    else:
+        form = AuthenticationForm()
+
+    return render(request, "Users/login.html", {"form": form})
+
+def signup_view(request):
+    if request.method == "POST":
+        form = CustomUserCreationForm(request.POST)
+        if form.is_valid():
+            form.save()
+            messages.success(request, "Account created successfully! You can log in.")
+            return redirect("login") #redirect to login page
+    else:
+        form = CustomUserCreationForm()
+
+    return render(request, "Users/signup.html", {"form": form})
+
+@login_required
+def dashboard_view(request):
+    return render(request, "Users/dashboard.html")
+
+def logout_view(request):
+    logout(request)
+    messages.info(request, "You have been logged out.")
+    return redirect("/login.html")

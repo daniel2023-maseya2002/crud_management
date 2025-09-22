@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h2>Welcome To our User Management Home</h2>
+    <p>This site is for user Management. You can manage your user.</p>
+    <a href="{% url 'login' %}">
+        <button>Get Started</button>
+    </a>
+{% endblock %}
