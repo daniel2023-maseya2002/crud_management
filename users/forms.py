@@ -1,6 +1,6 @@
 from django import forms
 from django.contrib.auth.forms import UserCreationForm
-from  .models import CustomUser
+from  .models import CustomUser, Person
 from django.core.exceptions import ValidationError
 import re
 
@@ -31,3 +31,11 @@ def clean_password1(self):
             "Password must be at least 8 characters long, include a letter, a number, and a special character."
         )
     return password
+
+class PersonForm(forms.ModelForm):
+    class Meta:
+        model = Person
+        fields = ["first_name", "last_name", "email", "phone", "bio"]
+        widgets = {
+            "bio": forms.Textarea(attrs={"row": 4}),
+        }

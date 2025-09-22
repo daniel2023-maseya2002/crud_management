@@ -1,11 +1,15 @@
 from django.shortcuts import render, redirect
-from .forms import CustomUserCreationForm
+from .forms import CustomUserCreationForm, PersonForm
 from django.shortcuts import HttpResponse
 from django.contrib.auth import authenticate, login,logout
 from django.contrib.auth.forms import AuthenticationForm
 from django.contrib import messages
-from .models import CustomUser
+from .models import CustomUser, Person
 from django.contrib.auth.decorators import login_required
+from django.urls import reverse_lazy
+from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
+from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView
+
 
 
 # Create your views here.
@@ -48,3 +52,22 @@ def logout_view(request):
     logout(request)
     messages.info(request, "You have been logged out.")
     return redirect("/login.html")
+
+# Person can view the List
+class PeopleListView(LoginRequiredMixin, ListView):
+    model =  Person
+    template_name = "Users/person_list.html"
+    context_object_name = "people"
+    paginate_by = 20
+
+    def get_queryset(self):
+        # only show the current user's person's
+        return Person.objects.filter(owner=self.request.user)
+
+class PersonDetailView(LoginRequiredMixin, DetailView):
+    model = Person
+    template_name = "Users/person_detail.html"
+    context_object_name = "person"
+
+    def get_queryset(self):
+        return Person.objects.filter(owner=self.request.user)
