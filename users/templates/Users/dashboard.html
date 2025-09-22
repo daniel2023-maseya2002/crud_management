@@ -3,5 +3,6 @@
 {% block content %}
 <h2>Welcome, {{user.username}}!</h2>
 <p>you are logged in.</p>
+<a href="{% url 'person_list' %}">Manage People</a>
 <a href="{% url 'logout' %}">Logout</a>
 {% endblock %}

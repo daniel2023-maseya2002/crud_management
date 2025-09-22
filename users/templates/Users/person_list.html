@@ -1,0 +1,23 @@
+{% extends "base.html"%}
+{% block content %}
+    <h2>Your People</h2>
+    <a href="{% url 'person_create' %}">Add Person</a>
+    <ul>
+        {% for person in people %}
+            <li>
+                <a href="{%url 'person_detail' person.pk %}">{{ person.first_name }} {{person.last_name}}</a>
+                — <a href="{% url 'person_update' person.pk %}">Edit</a>
+                | <a href="{% url 'person_delete' person.pk %}">Delete</a>
+            </li>
+          {% empty %}
+            <li>No people yet - <a href="{% url 'person_create' %}">Create one</a>.</li>
+        {% endfor %}
+    </ul>
+    {% if is_paginated %}
+        <div>
+            {% if page_obj.has_previous %}<a href="?page={{ page_obj.previous_page_number }}">Prev</a>{% endif %}
+            Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+            {% if page_obj.has_next %}<a href="?page={{ page_obj.next_page_number }}">Next</a>{% endif %}
+        </div>
+    {% endif %}
+{% endblock %}
