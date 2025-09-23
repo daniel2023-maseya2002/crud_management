@@ -1,23 +1,76 @@
-{% extends "base.html"%}
+{% extends "base.html" %}
+
 {% block content %}
-    <h2>Your People</h2>
-    <a href="{% url 'person_create' %}">Add Person</a>
-    <ul>
-        {% for person in people %}
-            <li>
-                <a href="{%url 'person_detail' person.pk %}">{{ person.first_name }} {{person.last_name}}</a>
-                — <a href="{% url 'person_update' person.pk %}">Edit</a>
-                | <a href="{% url 'person_delete' person.pk %}">Delete</a>
-            </li>
-          {% empty %}
-            <li>No people yet - <a href="{% url 'person_create' %}">Create one</a>.</li>
-        {% endfor %}
-    </ul>
-    {% if is_paginated %}
-        <div>
-            {% if page_obj.has_previous %}<a href="?page={{ page_obj.previous_page_number }}">Prev</a>{% endif %}
-            Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
-            {% if page_obj.has_next %}<a href="?page={{ page_obj.next_page_number }}">Next</a>{% endif %}
+<div class="row justify-content-center">
+    <div class="col-md-10">
+
+        <!-- Header + Add Button -->
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2>Your People</h2>
+            <a href="{% url 'person_create' %}" class="btn btn-primary">Add Person</a>
         </div>
-    {% endif %}
+
+        <!-- Search + Sorting Form -->
+        <form method="get" class="mb-3 d-flex">
+            <input type="text" name="q" class="form-control me-2" placeholder="Search people..." value="{{ request.GET.q }}">
+            <select name="sort" class="form-select me-2">
+                <option value="first_name" {% if request.GET.sort == "first_name" %}selected{% endif %}>First Name</option>
+                <option value="last_name" {% if request.GET.sort == "last_name" %}selected{% endif %}>Last Name</option>
+                <option value="recent" {% if request.GET.sort == "recent" %}selected{% endif %}>Recently Added</option>
+            </select>
+            <button class="btn btn-outline-primary" type="submit">Apply</button>
+        </form>
+
+        <!-- People List -->
+        {% if people %}
+            <ul class="list-group">
+                {% for person in people %}
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <a href="{% url 'person_detail' person.pk %}">
+                            {{ person.first_name }} {{ person.last_name }}
+                        </a>
+                        <div>
+                            <a href="{% url 'person_update' person.pk %}" class="btn btn-sm btn-warning me-2">Edit</a>
+                            <a href="{% url 'person_delete' person.pk %}" class="btn btn-sm btn-danger">Delete</a>
+                        </div>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <div class="alert alert-info">
+                No people found — <a href="{% url 'person_create' %}" class="alert-link">Create one</a>.
+            </div>
+        {% endif %}
+
+        <!-- Pagination -->
+        {% if is_paginated %}
+            <nav aria-label="Page navigation" class="mt-3">
+                <ul class="pagination justify-content-center">
+                    {% if page_obj.has_previous %}
+                        <li class="page-item">
+                            <a class="page-link" href="?{% if request.GET.q %}q={{ request.GET.q }}&{% endif %}{% if request.GET.sort %}sort={{ request.GET.sort }}&{% endif %}page={{ page_obj.previous_page_number }}">Previous</a>
+                        </li>
+                    {% else %}
+                        <li class="page-item disabled"><span class="page-link">Previous</span></li>
+                    {% endif %}
+
+                    <li class="page-item disabled">
+                        <span class="page-link">
+                            Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+                        </span>
+                    </li>
+
+                    {% if page_obj.has_next %}
+                        <li class="page-item">
+                            <a class="page-link" href="?{% if request.GET.q %}q={{ request.GET.q }}&{% endif %}{% if request.GET.sort %}sort={{ request.GET.sort }}&{% endif %}page={{ page_obj.next_page_number }}">Next</a>
+                        </li>
+                    {% else %}
+                        <li class="page-item disabled"><span class="page-link">Next</span></li>
+                    {% endif %}
+                </ul>
+            </nav>
+        {% endif %}
+
+    </div>
+</div>
 {% endblock %}

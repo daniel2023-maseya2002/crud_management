@@ -1,0 +1,229 @@
+/* ----------------------------
+   Base Styles
+---------------------------- */
+body {
+    background-color: #f8f9fa; /* light gray background */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+/* Container max width */
+.container {
+    max-width: 960px;
+}
+
+/* ----------------------------
+   Cards
+---------------------------- */
+.card {
+    border-radius: 10px;         /* rounded corners */
+    transition: transform 0.2s, box-shadow 0.2s; /* hover effect */
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+}
+
+/* ----------------------------
+   Headings
+---------------------------- */
+h2 {
+    margin-bottom: 1rem;
+    color: #333; /* dark gray headings */
+    text-align: center;
+}
+
+/* ----------------------------
+   Buttons
+---------------------------- */
+.btn-primary {
+    background-color: #0d6efd;
+    border: none;
+}
+
+.btn-primary:hover {
+    background-color: #0b5ed7;
+}
+
+.btn-danger {
+    background-color: #dc3545;
+    border: none;
+}
+
+.btn-danger:hover {
+    background-color: #c82333;
+}
+
+.btn-warning {
+    background-color: #ffc107;
+    border: none;
+}
+
+.btn-warning:hover {
+    background-color: #e0a800;
+}
+
+.btn-secondary {
+    background-color: #6c757d;
+    border: none;
+}
+
+.btn-secondary:hover {
+    background-color: #5c636a;
+}
+
+/* Make all buttons slightly rounded */
+.btn {
+    border-radius: 6px;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+}
+
+/* ----------------------------
+   Forms
+---------------------------- */
+input.form-control, 
+select.form-select, 
+textarea.form-control {
+    border-radius: 6px;
+}
+
+/* Small helper text */
+.form-text {
+    font-size: 0.9rem;
+}
+
+/* Error messages */
+.text-danger.small, .text-danger {
+    font-size: 0.85rem;
+}
+
+/* ----------------------------
+   Lists
+---------------------------- */
+.list-group-item:hover {
+    background-color: #e9ecef;
+    transition: 0.2s;
+}
+
+/* ----------------------------
+   Alerts
+---------------------------- */
+.alert {
+    border-radius: 6px;
+}
+
+/* ----------------------------
+   Links
+---------------------------- */
+a {
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* ----------------------------
+   Navbar / Brand (if used later)
+---------------------------- */
+.navbar-brand {
+    font-weight: bold;
+    font-size: 1.3rem;
+}
+
+/* ----------------------------
+   Card Hover Effects
+---------------------------- */
+.card {
+    border-radius: 10px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+/* ----------------------------
+   Button Hover Effects
+---------------------------- */
+.btn {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+}
+
+/* ----------------------------
+   List Item Hover Effects
+---------------------------- */
+.list-group-item {
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.list-group-item:hover {
+    background-color: #e9ecef;
+    transform: translateX(2px);
+}
+
+/* ----------------------------
+   Fade-in Animation for Page Content
+---------------------------- */
+.fade-in {
+    opacity: 0;
+    animation: fadeIn 0.5s forwards;
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+    }
+}
+
+/* ----------------------------
+   Flash Messages Animation
+---------------------------- */
+.alert {
+    opacity: 0;
+    animation: slideDown 0.5s forwards;
+}
+
+@keyframes slideDown {
+    from { transform: translateY(-20px); opacity: 0; }
+    to   { transform: translateY(0); opacity: 1; }
+}
+
+/* Form card */
+.card {
+    border-radius: 12px;
+}
+
+/* Inputs */
+input, select {
+    border-radius: 6px;
+}
+
+/* Invalid field highlight */
+.is-invalid {
+    border-color: #dc3545;
+}
+
+/* Feedback message */
+.invalid-feedback {
+    display: block;
+    font-size: 0.875rem;
+    color: #dc3545;
+}
+
+/* Success messages */
+.text-success {
+    color: #28a745 !important;
+}

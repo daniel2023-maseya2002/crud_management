@@ -1,8 +1,116 @@
 {% extends "base.html" %}
 
 {% block content %}
-<h2>Welcome, {{user.username}}!</h2>
-<p>you are logged in.</p>
-<a href="{% url 'person_list' %}">Manage People</a>
-<a href="{% url 'logout' %}">Logout</a>
+<div class="fade-in">
+
+  <!-- Toast Notifications -->
+  <div class="position-fixed top-0 end-0 p-3" style="z-index: 1050">
+    {% for message in messages %}
+        <div class="toast align-items-center text-white bg-{{ message.tags }} border-0" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="d-flex">
+                <div class="toast-body">
+                    {{ message }}
+                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+        </div>
+    {% endfor %}
+  </div>
+
+  <!-- Welcome -->
+  <div class="mb-4">
+    <h2>Welcome, {{ request.user.first_name }}!</h2>
+    <p>Here’s a quick overview of your account.</p>
+  </div>
+
+  <!-- Stats Cards -->
+  <div class="row mb-4">
+    <!-- Total People Card -->
+    <div class="col-md-4 mb-3">
+      <div class="card text-center shadow-sm text-white bg-primary hover-card">
+        <div class="card-body">
+          <h5 class="card-title">Total People</h5>
+          <p class="card-text display-4">{{ total_people }}</p>
+          <a href="{% url 'person_list' %}" class="btn btn-light btn-sm">View People</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Add Person Card -->
+    <div class="col-md-4 mb-3">
+      <div class="card text-center shadow-sm text-white bg-success hover-card">
+        <div class="card-body">
+          <h5 class="card-title">Add New Person</h5>
+          <p class="card-text">Quickly add a new person.</p>
+          <a href="{% url 'person_create' %}" class="btn btn-light btn-sm">Add Person</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recent People List -->
+  <div class="card shadow-sm mb-4">
+    <div class="card-body">
+      <h5 class="card-title">Recently Added People</h5>
+      {% if recent_people %}
+        <ul class="list-group list-group-flush">
+          {% for person in recent_people %}
+            <li class="list-group-item">
+              <a href="{% url 'person_detail' person.pk %}">
+                {{ person.first_name }} {{ person.last_name }}
+              </a>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p>No people added yet. <a href="{% url 'person_create' %}">Add one</a>.</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Chart -->
+  <div class="card shadow-sm mt-4">
+    <div class="card-body">
+      <h5 class="card-title">People Added Per Month</h5>
+      <canvas id="peopleChart" height="100"></canvas>
+    </div>
+  </div>
+
+</div>
+
+<!-- Chart.js Script -->
+<script>
+  const ctx = document.getElementById('peopleChart').getContext('2d');
+  const peopleChart = new Chart(ctx, {
+      type: 'bar',
+      data: {
+          labels: {{ chart_labels|safe }},
+          datasets: [{
+              label: 'People Added',
+              data: {{ chart_data|safe }},
+              backgroundColor: 'rgba(54, 162, 235, 0.7)',
+              borderColor: 'rgba(54, 162, 235, 1)',
+              borderWidth: 1
+          }]
+      },
+      options: {
+          responsive: true,
+          animation: {
+              duration: 1500,
+              easing: 'easeOutBounce'
+          },
+          scales: {
+              y: { beginAtZero: true }
+          }
+      }
+  });
+
+  // Initialize Toasts
+  document.addEventListener('DOMContentLoaded', () => {
+      const toastElList = [].slice.call(document.querySelectorAll('.toast'))
+      const toastList = toastElList.map((toastEl) => new bootstrap.Toast(toastEl, { delay: 3000 }))
+      toastList.forEach(toast => toast.show())
+  });
+</script>
+
 {% endblock %}

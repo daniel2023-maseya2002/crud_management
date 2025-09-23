@@ -1,9 +1,13 @@
 {% extends "base.html" %}
 
 {% block content %}
-    <h2>Welcome To our User Management Home</h2>
-    <p>This site is for user Management. You can manage your user.</p>
-    <a href="{% url 'login' %}">
-        <button>Get Started</button>
-    </a>
+<div class="row justify-content-center">
+    <div class="col-md-8 text-center">
+        <div class="card shadow p-4">
+            <h2 class="mb-3">Welcome To our User Management Home</h2>
+            <p class="mb-4">This site is for user management. You can manage your users easily and efficiently.</p>
+            <a href="{% url 'login' %}" class="btn btn-primary btn-lg">Get Started</a>
+        </div>
+    </div>
+</div>
 {% endblock %}

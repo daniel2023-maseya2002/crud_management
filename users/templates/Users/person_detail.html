@@ -1,11 +1,25 @@
 {% extends "base.html" %}
-{% block content %}
-    <h2>{{ person.first_name }} {{ person.last_name }}</h2>
-    <p>Email: {{ person.email }}</p>
-    <p>Phone: {{ person.phone }}</p>
-    <p>Bio: {{ person.bio }}</p>
 
-    <a href="{% url 'person_update' person.pk %}">Edit</a>
-    <a href="{% url 'person_delete' person.pk %}">Delete</a>
-    <a href="{% url 'person_list' %}">Back</a>
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow">
+            <div class="card-body">
+                <h2 class="mb-3 text-center">{{ person.first_name }} {{ person.last_name }}</h2>
+
+                <ul class="list-group mb-3">
+                    <li class="list-group-item"><strong>Email:</strong> {{ person.email }}</li>
+                    <li class="list-group-item"><strong>Phone:</strong> {{ person.phone }}</li>
+                    <li class="list-group-item"><strong>Bio:</strong> {{ person.bio }}</li>
+                </ul>
+
+                <div class="d-flex justify-content-between">
+                    <a href="{% url 'person_update' person.pk %}" class="btn btn-warning">Edit</a>
+                    <a href="{% url 'person_delete' person.pk %}" class="btn btn-danger">Delete</a>
+                    <a href="{% url 'person_list' %}" class="btn btn-secondary">Back</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 {% endblock %}
