@@ -6,25 +6,21 @@ import re
 
 class CustomUserCreationForm(UserCreationForm):
     birthday = forms.DateField(
-        widget=forms.DateInput(attrs={'type': 'date'})  # HTML5 date picker
+        widget=forms.DateInput(attrs={'type': 'date'})
     )
 
     class Meta(UserCreationForm.Meta):
         model = CustomUser
         fields = [
-            "username",
-            "first_name",
-            "last_name",
-            "email",
-            "password1",
-            "password2",
-            "gender",
-            "birthday",
-            "address",
-            "phone_number"
+            "username", "first_name", "last_name", "email",
+            "password1", "password2", "gender", "birthday",
+            "address", "phone_number"
         ]
 
-    # Override the default clean_password1 to enforce custom rules
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["email"].required = True
+
     def clean_password1(self):
         password = self.cleaned_data.get("password1")
         pattern = r'^(?=.*[A-Za-z])(?=.*\d)(?=.*[@$!%*?&]).{8,}$'
@@ -34,7 +30,6 @@ class CustomUserCreationForm(UserCreationForm):
             )
         return password
 
-    # Override the default clean_password2 to remove built-in 'Enter the same password' message
     def clean_password2(self):
         password1 = self.cleaned_data.get("password1")
         password2 = self.cleaned_data.get("password2")
